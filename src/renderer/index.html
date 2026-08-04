@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent Quota Widget</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+  <div class="popover-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="app-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </div>
+        <div class="header-title">
+          <h1 id="headerTitle">Agent Quota Monitor</h1>
+          <span class="last-updated" id="lastUpdated">Đang tải...</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="refreshBtn" class="icon-btn" title="Cập nhật ngay">
+          <svg class="spin-icon" viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none">
+            <path d="M23 4v6h-6M1 20v-6h6"></path>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+        </button>
+        <button id="settingsBtn" class="icon-btn" title="Cấu hình">
+          <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dashboard View -->
+    <main class="cards-container" id="dashboardView">
+      
+      <!-- OpenAI Codex Card -->
+      <section class="agent-card codex-theme" id="codexCard">
+        <div class="card-header">
+          <div class="agent-info">
+            <div class="agent-avatar codex-avatar" title="OpenAI Codex">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.259 23.89a6.0462 6.0462 0 0 0 5.7721-4.2058 5.9847 5.9847 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7469-6.9629zM13.259 21.933a4.23 4.23 0 0 1-2.4849-.8012l.1444-.0831 4.1132-2.3734a.895.895 0 0 0 .4523-.7755v-5.7877l1.7335 1.0003a.0792.0792 0 0 1 .0406.0645v4.5445a4.2543 4.2543 0 0 1-3.9991 4.2116zM4.1578 17.511a4.23 4.23 0 0 1-.5488-2.5528l.1444.0858 4.1132 2.3735a.895.895 0 0 0 .895 0l5.0135-2.8938v2.0006a.0792.0792 0 0 1-.0355.0673l-3.9351 2.2713a4.2543 4.2543 0 0 1-5.6467-1.3519zM2.8055 9.0722a4.23 4.23 0 0 1 1.9362-1.7516l-.0002.1689v4.7469a.895.895 0 0 0 .4428.7755l5.0135 2.8938-1.7335 1.0003a.0792.0792 0 0 1-.0761.0028L4.453 14.6375a4.2543 4.2543 0 0 1-1.6475-5.5653zm15.7725 1.5412l-5.0135-2.8938 1.7335-1.0003a.0792.0792 0 0 1 .0761-.0028l3.9351 2.2713a4.2543 4.2543 0 0 1 1.6475 5.5653 4.23 4.23 0 0 1-1.9362 1.7516l.0002-.1689v-4.7469a.895.895 0 0 0-.4427-.7755zm2.0837-3.6934l-.1444-.0858-4.1132-2.3735a.895.895 0 0 0-.895 0l-5.0135 2.8938v-2.0006a.0792.0792 0 0 1 .0355-.0673l3.9351-2.2713a4.2543 4.2543 0 0 1 5.6467 1.3519 4.23 4.23 0 0 1 .5488 2.5528zM10.741 2.067a4.23 4.23 0 0 1 2.4849.8012l-.1444.0831-4.1132 2.3734a.895.895 0 0 0-.4523.7755v5.7877l-1.7335-1.0003a.0792.0792 0 0 1-.0406-.0645v-4.5445a4.2543 4.2543 0 0 1 3.9991-4.2116z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="agent-title">
+                <h2>OpenAI Codex</h2>
+                <span class="plan-tag" id="codexPlan">PLUS</span>
+              </div>
+              <span class="status-indicator" id="codexStatusBadge">Đang hoạt động</span>
+            </div>
+          </div>
+          <div class="ring-container">
+            <svg class="progress-ring" width="56" height="56">
+              <circle class="ring-bg" cx="28" cy="28" r="22"></circle>
+              <circle class="ring-fill" id="codexRing" cx="28" cy="28" r="22"></circle>
+            </svg>
+            <div class="ring-text" id="codexPercent">--%</div>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="metric-row">
+            <span class="label">Quota Tuần (7 Ngày):</span>
+            <span class="value countdown" id="codexResetCountdown">--:--:--</span>
+          </div>
+          <div class="metric-row">
+            <span class="label">Dung lượng đã dùng:</span>
+            <span class="value" id="codexUsed">--%</span>
+          </div>
+          <div class="metric-row" id="codexCreditRow">
+            <span class="label">Lượt Reset Thưởng:</span>
+            <span class="value highlight-badge" id="codexCredits">0 lượt</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Google Antigravity Card -->
+      <section class="agent-card antigravity-theme" id="antigravityCard">
+        <div class="card-header">
+          <div class="agent-info">
+            <div class="agent-avatar antigravity-avatar" title="Google Antigravity">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M12 0C12 6.627 6.627 12 0 12C6.627 12 12 17.373 12 24C12 17.373 17.373 12 24 12C17.373 12 12 6.627 12 0Z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="agent-title">
+                <h2>Google Antigravity</h2>
+                <span class="plan-tag google-tag" id="antigravityPlan">PRO / FREE</span>
+              </div>
+              <span class="status-indicator" id="antigravityStatusBadge">Đang hoạt động</span>
+            </div>
+          </div>
+          <div class="ring-container">
+            <svg class="progress-ring" width="56" height="56">
+              <circle class="ring-bg" cx="28" cy="28" r="22"></circle>
+              <circle class="ring-fill" id="antigravityRing" cx="28" cy="28" r="22"></circle>
+            </svg>
+            <div class="ring-text" id="antigravityPercent">--%</div>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="window-summary-box">
+            <div class="window-row">
+              <div class="window-label">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" class="provider-icon-inline gemini-color">
+                  <path d="M12 0C12 6.627 6.627 12 0 12C6.627 12 12 17.373 12 24C12 17.373 17.373 12 24 12C17.373 12 12 6.627 12 0Z"/>
+                </svg>
+                <span>Gemini Quota (5h):</span>
+              </div>
+              <div class="window-val">
+                <span class="percent-badge" id="gemini5hPercent">--%</span>
+                <span class="countdown" id="gemini5hReset">--:--:--</span>
+              </div>
+            </div>
+
+            <div class="window-row">
+              <div class="window-label">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" class="provider-icon-inline claude-color">
+                  <path d="M17.415 3.322c-.378-.204-.845-.06-1.05.318l-3.32 6.04-6.04-3.32c-.378-.204-.846-.06-1.05.318-.204.378-.06.845.318 1.05l6.04 3.32-3.32 6.04c-.204.378-.06.846.318 1.05.378.204.845.06 1.05-.318l3.32-6.04 6.04 3.32c.378.204.846.06 1.05-.318.204-.378.06-.845-.318-1.05l-6.04-3.32 3.32-6.04c.204-.378.06-.845-.318-1.05z"/>
+                </svg>
+                <span>Claude/Khác (5h):</span>
+              </div>
+              <div class="window-val">
+                <span class="percent-badge" id="other5hPercent">--%</span>
+                <span class="countdown" id="other5hReset">--:--:--</span>
+              </div>
+            </div>
+
+            <div class="window-row weekly-border">
+              <div class="window-label">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" class="provider-icon-inline weekly-color">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span>Quota Tuần (7 Ngày):</span>
+              </div>
+              <div class="window-val">
+                <span class="percent-badge" id="antigravity7dPercent">--%</span>
+                <span class="countdown" id="antigravity7dReset">--:--:--</span>
+              </div>
+            </div>
+
+          </div>
+
+          <button class="accordion-toggle" id="toggleModelsBtn">
+            <span>Chi tiết từng Model (<span id="modelCount">0</span>)</span>
+            <svg class="chevron-icon" id="chevronIcon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div class="models-list hidden" id="modelsList"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Settings View Panel -->
+    <main class="cards-container hidden" id="settingsView">
+      <div class="settings-panel">
+        <h2 class="settings-section-title">🤖 Cấu hình Telegram Bot</h2>
+        
+        <div class="form-group">
+          <label>Kích hoạt Telegram Bot:</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="cfgEnableTelegram">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label for="cfgBotToken">Bot Token (từ @BotFather):</label>
+          <input type="text" id="cfgBotToken" placeholder="Nhập Telegram Bot Token...">
+        </div>
+
+        <div class="form-group">
+          <button id="testTelegramBtn" class="action-btn secondary-btn">📱 Gửi thử tin nhắn Test Telegram</button>
+          <span class="test-feedback" id="testFeedback"></span>
+        </div>
+
+        <h2 class="settings-section-title" style="margin-top: 10px;">👥 Cấu hình Chat ID được cấp quyền</h2>
+        <div class="form-group">
+          <label>Danh sách Chat ID hiện tại:</label>
+          <div class="chat-id-chips" id="chatIdChipsList"></div>
+          <div class="add-chat-id-row">
+            <input type="text" id="newChatIdInput" placeholder="Nhập Chat ID mới (ví dụ: 5305263765)...">
+            <button id="addChatIdBtn" class="action-btn secondary-btn" style="padding: 4px 8px;">+ Thêm</button>
+          </div>
+        </div>
+
+        <h2 class="settings-section-title" style="margin-top: 10px;">🎮 Cấu hình Quyền Hạn Lệnh Telegram</h2>
+        <div class="form-group">
+          <label>Tra cứu Quota (/quota, /models):</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="cfgEnableQuotaCmd">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label>Điều khiển Prompt từ xa (/codex, /agy):</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="cfgEnableExecCmd">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label>Quản lý Session (/sessions, /resume):</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="cfgEnableSessionCmd">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label>Duyệt Xác nhận Nút bấm (Approve/Reject):</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="cfgEnableApproveCmd">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <h2 class="settings-section-title" style="margin-top: 10px;">🔔 Cấu hình Cảnh báo & Thông báo</h2>
+
+        <div class="form-group">
+          <label for="cfgAlertThreshold">Ngưỡng cảnh báo Quota Thấp (%):</label>
+          <div class="range-box">
+            <input type="range" id="cfgAlertThreshold" min="5" max="50" step="5" value="20">
+            <span id="thresholdVal" class="badge">20%</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Thông báo đẩy trên macOS:</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="cfgEnableMacNav">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label>Thông báo cảnh báo qua Telegram:</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="cfgEnableTgAlerts">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="settings-footer-actions">
+          <button id="saveSettingsBtn" class="action-btn primary-btn">💾 Lưu Cấu Hình</button>
+          <button id="backBtn" class="action-btn cancel-btn">← Quay lại Dashboard</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-left">
+        <label for="intervalSelect">Tự động làm mới:</label>
+        <select id="intervalSelect">
+          <option value="30">30s</option>
+          <option value="60" selected>1 phút</option>
+          <option value="300">5 phút</option>
+        </select>
+      </div>
+      <button id="quitBtn" class="quit-btn">Thoát</button>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
